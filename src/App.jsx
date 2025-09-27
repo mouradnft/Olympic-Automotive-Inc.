@@ -1,3 +1,4 @@
+import backgroundImage from "./assets/images/background.jpg";
 import Navbar from "./components/navbar";
 import HomeSection from "./components/HomeSection";
 import ServicesSection from "./components/ServicesSection";
@@ -14,7 +15,10 @@ export default function App() {
         Skip to content
       </a>
       <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(circle_at_top,rgba(255,186,140,0.25),transparent_65%)] dark:bg-[radial-gradient(circle_at_top,rgba(255,186,140,0.18),transparent_60%)]" />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[url('https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1600&q=80')] bg-cover bg-fixed opacity-[0.08] dark:opacity-[0.12]" />
+      <div
+        className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-fixed opacity-[0.08] dark:opacity-[0.12]"
+        style={{ backgroundImage: `url(${backgroundImage})` }}
+      />
       <Navbar />
       <main id="main" className="relative z-10 space-y-24 pb-32 pt-24">
         <HomeSection />

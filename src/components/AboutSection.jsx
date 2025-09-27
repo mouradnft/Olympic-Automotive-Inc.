@@ -1,3 +1,6 @@
+import aboutShop from "../assets/images/about-shop.jpg";
+import aboutTeam from "../assets/images/about-team.jpg";
+
 export default function AboutSection() {
   const milestones = [
     {
@@ -32,9 +35,6 @@ export default function AboutSection() {
     },
   ];
 
-  const shopImage = "https://images.unsplash.com/photo-1549924231-f129b911e442?auto=format&fit=crop&w=1200&q=80";
-  const teamImage = "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80";
-
   return (
     <section id="about" aria-labelledby="about-title" className="relative">
       <div className="section-shell py-12">
@@ -67,19 +67,23 @@ export default function AboutSection() {
           <div className="space-y-5">
             <div className="relative overflow-hidden rounded-[2.25rem] border border-lavender/40 shadow-2xl dark:border-lavender/60 dark:shadow-black/40">
               <img
-                src={shopImage}
+                src={aboutShop}
                 alt="Olympic Automotive technicians servicing vehicles"
                 className="h-64 w-full object-cover"
                 loading="lazy"
+                width="1200"
+                height="800"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/55 via-transparent to-transparent" />
             </div>
             <div className="card-surface flex items-center gap-4">
               <img
-                src={teamImage}
+                src={aboutTeam}
                 alt="Lead technicians collaborating in the service bay"
                 className="h-20 w-20 rounded-2xl object-cover shadow-md"
                 loading="lazy"
+                width="800"
+                height="533"
               />
               <div className="space-y-2 text-sm text-navy/80 dark:text-lavender/80">
                 <p className="font-semibold text-navy dark:text-white">Meet the team</p>

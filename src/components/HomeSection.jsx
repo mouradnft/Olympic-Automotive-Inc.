@@ -1,3 +1,6 @@
+import heroImage from "../assets/images/hero.jpg";
+import inspectionImage from "../assets/images/inspection.jpg";
+
 export default function HomeSection() {
   const stats = [
     { label: "Vehicles serviced", value: "14k+" },
@@ -5,9 +8,6 @@ export default function HomeSection() {
     { label: "Warranty coverage", value: "24 months" },
     { label: "Customer rating", value: "4.9 / 5" },
   ];
-
-  const heroImage = "https://images.unsplash.com/photo-1542362567-b07e54358753?auto=format&fit=crop&w=1280&q=80";
-  const inspectionImage = "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80";
 
   return (
     <section id="home" aria-labelledby="home-title" className="relative">
@@ -22,10 +22,10 @@ export default function HomeSection() {
             Olympic Automotive delivers dealership-grade diagnostics, repairs, and preventative maintenance with transparent pricing and same-day updates at every step.
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href="#contact" className="accent-button">
+            <a href="#contact" className="accent-button" data-analytics="cta-hero-contact">
               Book an appointment
             </a>
-            <a href="#services" className="accent-outline">
+            <a href="#services" className="accent-outline" data-analytics="cta-hero-services">
               Explore services
             </a>
           </div>
@@ -39,6 +39,8 @@ export default function HomeSection() {
                 alt="Technician inspecting a vehicle engine"
                 className="h-[22rem] w-full object-cover"
                 loading="lazy"
+                width="1280"
+                height="853"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent" />
             </div>
@@ -48,6 +50,8 @@ export default function HomeSection() {
                 alt="Service advisor demonstrating diagnostic results"
                 className="h-20 w-20 rounded-2xl object-cover shadow-md"
                 loading="lazy"
+                width="800"
+                height="533"
               />
               <div className="space-y-2 text-sm text-navy/80 dark:text-lavender/80">
                 <p className="font-semibold text-navy dark:text-white">Digital inspection walk-through</p>

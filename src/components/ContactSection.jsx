@@ -1,3 +1,6 @@
+import contactBay from "../assets/images/contact-bay.jpg";
+import contactDetail from "../assets/images/contact-detail.jpg";
+
 export default function ContactSection() {
   const contactMethods = [
     {
@@ -19,9 +22,6 @@ export default function ContactSection() {
     { day: "Saturday", time: "9:00 am - 2:00 pm" },
     { day: "Sunday", time: "Closed" },
   ];
-
-  const bayImage = "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80";
-  const detailImage = "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80";
 
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative">
@@ -56,10 +56,12 @@ export default function ContactSection() {
 
             <div className="relative overflow-hidden rounded-[2rem] border border-lavender/40 shadow-lg dark:border-lavender/60 dark:shadow-black/40">
               <img
-                src={bayImage}
+                src={contactBay}
                 alt="Customer vehicle staged in the Olympic Automotive service bay"
                 className="h-48 w-full object-cover"
                 loading="lazy"
+                width="1200"
+                height="800"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/45 via-transparent to-transparent" />
               <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-surface shadow-sm">
@@ -71,10 +73,12 @@ export default function ContactSection() {
           <div className="card-surface flex flex-col gap-6">
             <div className="relative overflow-hidden rounded-3xl border border-lavender/40 bg-lavender/20 dark:border-lavender/60 dark:bg-surface">
               <img
-                src={detailImage}
+                src={contactDetail}
                 alt="Technician detailing a vehicle after service"
                 className="h-52 w-full object-cover opacity-95"
                 loading="lazy"
+                width="800"
+                height="533"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-navy/45 via-transparent to-transparent" />
               <div className="absolute bottom-4 left-4 space-y-1 text-white">

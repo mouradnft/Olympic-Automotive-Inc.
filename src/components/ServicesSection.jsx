@@ -1,3 +1,8 @@
+import serviceDiagnostics from "../assets/images/service-diagnostics.jpg";
+import serviceMaintenance from "../assets/images/service-maintenance.jpg";
+import serviceBrakes from "../assets/images/service-brakes.jpg";
+import serviceElectrical from "../assets/images/service-electrical.jpg";
+
 export default function ServicesSection() {
   const services = [
     {
@@ -5,28 +10,36 @@ export default function ServicesSection() {
       description:
         "Dealer-grade scan tools and experienced technicians isolate the true issue before we turn a wrench.",
       highlights: ["Factory scan reports", "Smog-ready tuning", "Hybrid systems"],
-      image: "https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=900&q=80",
+      image: serviceDiagnostics,
+      width: 900,
+      height: 600,
     },
     {
       title: "Oil Change & Preventative Care",
       description:
         "Proactive maintenance plans extend engine life with premium fluids, filters, and health checks each visit.",
       highlights: ["Synthetic blends", "Fluid sampling", "Digital inspection"],
-      image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80",
+      image: serviceMaintenance,
+      width: 900,
+      height: 600,
     },
     {
       title: "Brakes, Tires & Alignment",
       description:
         "Road-ready braking and handling packages tailored to daily commuters, fleets, and weekend explorers.",
       highlights: ["Road-force balance", "ADAS calibrations", "Performance kits"],
-      image: "https://images.unsplash.com/photo-1468495244123-6c6c332eeece?auto=format&fit=crop&w=900&q=80",
+      image: serviceBrakes,
+      width: 900,
+      height: 600,
     },
     {
       title: "Electrical & Power Systems",
       description:
         "Precision testing keeps starters, batteries, alternators, and modern electronics operating in sync.",
       highlights: ["Battery load tests", "Charging upgrades", "Firmware updates"],
-      image: "https://images.unsplash.com/photo-1589571894960-20bbe2828d0a?auto=format&fit=crop&w=900&q=80",
+      image: serviceElectrical,
+      width: 900,
+      height: 600,
     },
   ];
 
@@ -53,6 +66,8 @@ export default function ServicesSection() {
                   alt={service.title}
                   className="h-full w-full object-cover opacity-90"
                   loading="lazy"
+                  width={service.width}
+                  height={service.height}
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent" />
                 <span className="absolute bottom-4 left-4 inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-white/90 text-sm font-semibold text-surface/80 shadow-sm">
