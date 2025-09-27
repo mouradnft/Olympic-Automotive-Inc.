@@ -69,7 +69,7 @@ export default function ThemeToggle({ className = "" }) {
       </span>
       <div
         className="inline-flex overflow-hidden rounded-xl border border-lavender/50 bg-white/80 text-[0.7rem] shadow-inner dark:border-lavender/60 dark:bg-surface"
-        role="radiogroup"
+        role="group"
         aria-label={`Theme selection, current ${activeLabel}`}
         aria-live="polite"
         aria-atomic="true"
@@ -87,8 +87,6 @@ export default function ThemeToggle({ className = "" }) {
             <button
               key={option.value}
               type="button"
-              role="radio"
-              aria-checked={isActive}
               aria-pressed={isActive}
               aria-label={`${option.label} theme`}
               onClick={() => setTheme(option.value)}

@@ -8,7 +8,7 @@ const rootElement = document.getElementById("root");
 createRoot(rootElement).render(
   <StrictMode>
     <App />
-  </StrictMode>
+  </StrictMode>,
 );
 
 if (typeof window !== "undefined" && !window.__analyticsHookAttached) {
