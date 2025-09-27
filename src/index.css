@@ -10,7 +10,8 @@
   }
 
   body {
-    @apply font-sans bg-lavender/10 text-navy antialiased dark:bg-surface dark:text-white;
+    @apply font-sans text-navy antialiased dark:bg-surface dark:text-white;
+    background-color: rgba(167, 139, 250, 0.1);
   }
 
   h1,
