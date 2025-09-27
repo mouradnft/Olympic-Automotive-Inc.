@@ -1,4 +1,9 @@
-export default function MobileMenu({ links = [], onNavigate, extra, open = false }) {
+export default function MobileMenu({
+  links = [],
+  onNavigate,
+  extra,
+  open = false,
+}) {
   return (
     <div
       id="mobile-menu"
@@ -16,7 +21,9 @@ export default function MobileMenu({ links = [], onNavigate, extra, open = false
               className="flex items-center justify-between rounded-2xl border border-lavender/40 bg-white/90 px-4 py-3 text-base font-medium text-navy/80 shadow-sm transition hover:border-peach hover:bg-peach/10 dark:border-lavender/60 dark:bg-surface dark:text-white dark:hover:border-peach/70 dark:hover:bg-peach/15"
             >
               <span>{l.name}</span>
-              <span className="text-xs uppercase tracking-[0.25em] text-peach">Go</span>
+              <span className="text-xs uppercase tracking-[0.25em] text-peach">
+                Go
+              </span>
             </a>
           ))}
         </div>

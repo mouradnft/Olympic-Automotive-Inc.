@@ -1,3 +1,4 @@
+import StatCard from "../components/ui/StatCard.jsx";
 import heroImage from "../assets/images/hero.jpg";
 import inspectionImage from "../assets/images/inspection.jpg";
 
@@ -15,17 +16,30 @@ export default function HomeSection() {
       <div className="section-shell py-12 lg:flex-row lg:items-center lg:py-16">
         <div className="max-w-2xl space-y-6">
           <p className="section-kicker">Precision service, trusted care</p>
-          <h1 id="home-title" className="text-4xl font-bold tracking-tight text-navy dark:text-white sm:text-5xl">
+          <h1
+            id="home-title"
+            className="text-4xl font-bold tracking-tight text-navy dark:text-white sm:text-5xl"
+          >
             Keep your vehicle performing like new.
           </h1>
           <p className="text-lg text-navy/80 dark:text-lavender/80">
-            Olympic Automotive delivers dealership-grade diagnostics, repairs, and preventative maintenance with transparent pricing and same-day updates at every step.
+            Olympic Automotive delivers dealership-grade diagnostics, repairs,
+            and preventative maintenance with transparent pricing and same-day
+            updates at every step.
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href="#contact" className="accent-button" data-analytics="cta-hero-contact">
+            <a
+              href="#contact"
+              className="accent-button"
+              data-analytics="cta-hero-contact"
+            >
               Book an appointment
             </a>
-            <a href="#services" className="accent-outline" data-analytics="cta-hero-services">
+            <a
+              href="#services"
+              className="accent-outline"
+              data-analytics="cta-hero-services"
+            >
               Explore services
             </a>
           </div>
@@ -54,8 +68,13 @@ export default function HomeSection() {
                 height="533"
               />
               <div className="space-y-2 text-sm text-navy/80 dark:text-lavender/80">
-                <p className="font-semibold text-navy dark:text-white">Digital inspection walk-through</p>
-                <p>We send a narrated video with every visit so you can approve work confidently.</p>
+                <p className="font-semibold text-navy dark:text-white">
+                  Digital inspection walk-through
+                </p>
+                <p>
+                  We send a narrated video with every visit so you can approve
+                  work confidently.
+                </p>
               </div>
             </div>
           </div>
@@ -66,14 +85,11 @@ export default function HomeSection() {
             </p>
             <dl className="grid grid-cols-2 gap-6">
               {stats.map((item) => (
-                <div key={item.label} className="space-y-1">
-                  <dt className="text-xs font-medium uppercase tracking-widest text-peach">
-                    {item.label}
-                  </dt>
-                  <dd className="text-2xl font-semibold text-navy dark:text-white">
-                    {item.value}
-                  </dd>
-                </div>
+                <StatCard
+                  key={item.label}
+                  label={item.label}
+                  value={item.value}
+                />
               ))}
             </dl>
           </div>

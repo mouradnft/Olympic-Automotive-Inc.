@@ -24,13 +24,31 @@ export default function App() {
       <Navbar />
       <main id="main" className="relative z-10 space-y-24 pb-32 pt-24">
         <HomeSection />
-        <Suspense fallback={<div className="px-4 text-center text-lavender/80">Loading services…</div>}>
+        <Suspense
+          fallback={
+            <div className="px-4 text-center text-lavender/80">
+              Loading servicesï¿½
+            </div>
+          }
+        >
           <ServicesSection />
         </Suspense>
-        <Suspense fallback={<div className="px-4 text-center text-lavender/80">Loading about info…</div>}>
+        <Suspense
+          fallback={
+            <div className="px-4 text-center text-lavender/80">
+              Loading about infoï¿½
+            </div>
+          }
+        >
           <AboutSection />
         </Suspense>
-        <Suspense fallback={<div className="px-4 text-center text-lavender/80">Loading contact options…</div>}>
+        <Suspense
+          fallback={
+            <div className="px-4 text-center text-lavender/80">
+              Loading contact optionsï¿½
+            </div>
+          }
+        >
           <ContactSection />
         </Suspense>
       </main>

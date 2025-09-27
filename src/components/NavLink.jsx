@@ -3,7 +3,9 @@ export default function NavLink({ href, children, isActive = false }) {
     <a
       href={href}
       className={`group relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-peach ${
-        isActive ? "text-peach" : "text-navy/80 hover:text-peach dark:text-lavender/80 dark:hover:text-peach"
+        isActive
+          ? "text-peach"
+          : "text-navy/80 hover:text-peach dark:text-lavender/80 dark:hover:text-peach"
       }`}
       aria-current={isActive ? "true" : undefined}
     >

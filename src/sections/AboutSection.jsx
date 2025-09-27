@@ -6,32 +6,38 @@ export default function AboutSection() {
     {
       year: "2007",
       title: "Opened our first service bay",
-      detail: "Started as a two-bay family shop focused on honest diagnostics and follow-through.",
+      detail:
+        "Started as a two-bay family shop focused on honest diagnostics and follow-through.",
     },
     {
       year: "2014",
       title: "Invested in hybrid certification",
-      detail: "Expanded tooling and training to support late-model hybrids and EV drivetrains.",
+      detail:
+        "Expanded tooling and training to support late-model hybrids and EV drivetrains.",
     },
     {
       year: "2021",
       title: "Launched digital service updates",
-      detail: "Introduced text and email updates with video walkthroughs of every inspection.",
+      detail:
+        "Introduced text and email updates with video walkthroughs of every inspection.",
     },
   ];
 
   const values = [
     {
       title: "Transparent by default",
-      detail: "No surprise line items. Every quote is broken down with parts, labor, and priority level.",
+      detail:
+        "No surprise line items. Every quote is broken down with parts, labor, and priority level.",
     },
     {
       title: "Certified technicians",
-      detail: "ASE Master Certified team with continuing education on the newest OEM bulletins.",
+      detail:
+        "ASE Master Certified team with continuing education on the newest OEM bulletins.",
     },
     {
       title: "Comfortable waiting lounge",
-      detail: "Fresh coffee, fast Wi-Fi, and quiet workspaces if you choose to stay during quick services.",
+      detail:
+        "Fresh coffee, fast Wi-Fi, and quiet workspaces if you choose to stay during quick services.",
     },
   ];
 
@@ -41,11 +47,16 @@ export default function AboutSection() {
         <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-start">
           <div className="space-y-6">
             <p className="section-kicker">About the shop</p>
-            <h2 id="about-title" className="text-3xl font-semibold text-navy dark:text-white sm:text-4xl">
+            <h2
+              id="about-title"
+              className="text-3xl font-semibold text-navy dark:text-white sm:text-4xl"
+            >
               A technician-led shop built around trust
             </h2>
             <p className="text-base text-navy/80 dark:text-lavender/80">
-              We believe drivers deserve clarity. From the first inspection photo to the post-service check-in, our goal is to give you confidence in every mile ahead.
+              We believe drivers deserve clarity. From the first inspection
+              photo to the post-service check-in, our goal is to give you
+              confidence in every mile ahead.
             </p>
 
             <ol className="relative space-y-6 border-l border-lavender/40 pl-6 dark:border-lavender/60">
@@ -58,7 +69,9 @@ export default function AboutSection() {
                   <h3 className="text-lg font-semibold text-navy dark:text-white">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-navy/80 dark:text-lavender/80">{item.detail}</p>
+                  <p className="text-sm text-navy/80 dark:text-lavender/80">
+                    {item.detail}
+                  </p>
                 </li>
               ))}
             </ol>
@@ -86,8 +99,13 @@ export default function AboutSection() {
                 height="533"
               />
               <div className="space-y-2 text-sm text-navy/80 dark:text-lavender/80">
-                <p className="font-semibold text-navy dark:text-white">Meet the team</p>
-                <p>Our advisors and technicians collaborate on every job card so nothing gets missed.</p>
+                <p className="font-semibold text-navy dark:text-white">
+                  Meet the team
+                </p>
+                <p>
+                  Our advisors and technicians collaborate on every job card so
+                  nothing gets missed.
+                </p>
               </div>
             </div>
             <div className="space-y-4">
@@ -96,7 +114,9 @@ export default function AboutSection() {
                   <h3 className="text-lg font-semibold text-navy dark:text-white">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-navy/80 dark:text-lavender/80">{item.detail}</p>
+                  <p className="text-sm text-navy/80 dark:text-lavender/80">
+                    {item.detail}
+                  </p>
                 </article>
               ))}
             </div>
@@ -104,7 +124,11 @@ export default function AboutSection() {
         </div>
 
         <div className="mt-10">
-          <a href="#contact" className="accent-button" data-analytics="cta-about-contact">
+          <a
+            href="#contact"
+            className="accent-button"
+            data-analytics="cta-about-contact"
+          >
             Schedule a consultation
           </a>
         </div>

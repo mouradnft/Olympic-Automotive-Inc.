@@ -1,4 +1,7 @@
-export default function Brand({ href = "#home", children = "Olympic Automotive Inc." }) {
+export default function Brand({
+  href = "#home",
+  children = "Olympic Automotive Inc.",
+}) {
   return (
     <a
       href={href}

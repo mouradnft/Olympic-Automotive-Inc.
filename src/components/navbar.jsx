@@ -43,7 +43,7 @@ export default function Navbar({
           }
         });
       },
-      { rootMargin: "-40% 0px -50% 0px", threshold: 0 }
+      { rootMargin: "-40% 0px -50% 0px", threshold: 0 },
     );
 
     sectionElements.forEach((section) => observer.observe(section));
@@ -66,13 +66,21 @@ export default function Navbar({
           {links.map((l) => {
             const cleanId = l.href.replace(/^#/, "");
             return (
-              <NavLink key={l.name} href={l.href} isActive={activeId === cleanId}>
+              <NavLink
+                key={l.name}
+                href={l.href}
+                isActive={activeId === cleanId}
+              >
                 {l.name}
               </NavLink>
             );
           })}
           <ThemeToggle />
-          <a href="#contact" className="accent-button" data-analytics="cta-nav-contact">
+          <a
+            href="#contact"
+            className="accent-button"
+            data-analytics="cta-nav-contact"
+          >
             Book service
           </a>
         </div>

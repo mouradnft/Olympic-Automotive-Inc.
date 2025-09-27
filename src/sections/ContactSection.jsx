@@ -24,7 +24,12 @@ export default function ContactSection() {
     { day: "Sunday", time: "Closed" },
   ];
 
-  const [formData, setFormData] = useState({ name: "", email: "", message: "", company: "" });
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    message: "",
+    company: "",
+  });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");
@@ -62,7 +67,7 @@ export default function ContactSection() {
       return;
     }
     setStatus("submitting");
-    setFeedback("Sending your request…");
+    setFeedback("Sending your requestï¿½");
 
     window.setTimeout(() => {
       setStatus("success");
@@ -79,11 +84,16 @@ export default function ContactSection() {
         <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-start">
           <div className="space-y-6">
             <p className="section-kicker">Contact</p>
-            <h2 id="contact-title" className="text-3xl font-semibold text-navy dark:text-white sm:text-4xl">
+            <h2
+              id="contact-title"
+              className="text-3xl font-semibold text-navy dark:text-white sm:text-4xl"
+            >
               Ready when you are
             </h2>
             <p className="text-base text-navy/80 dark:text-lavender/80">
-              Book online or reach out directly. We will confirm your appointment, send a digital intake form, and tailor the inspection to your vehicle history.
+              Book online or reach out directly. We will confirm your
+              appointment, send a digital intake form, and tailor the inspection
+              to your vehicle history.
             </p>
 
             <form
@@ -93,7 +103,10 @@ export default function ContactSection() {
               aria-describedby="contact-feedback"
             >
               <div>
-                <label htmlFor="name" className="text-sm font-semibold text-navy dark:text-white">
+                <label
+                  htmlFor="name"
+                  className="text-sm font-semibold text-navy dark:text-white"
+                >
                   Name
                 </label>
                 <input
@@ -116,7 +129,10 @@ export default function ContactSection() {
               </div>
 
               <div>
-                <label htmlFor="email" className="text-sm font-semibold text-navy dark:text-white">
+                <label
+                  htmlFor="email"
+                  className="text-sm font-semibold text-navy dark:text-white"
+                >
                   Email
                 </label>
                 <input
@@ -139,7 +155,10 @@ export default function ContactSection() {
               </div>
 
               <div>
-                <label htmlFor="message" className="text-sm font-semibold text-navy dark:text-white">
+                <label
+                  htmlFor="message"
+                  className="text-sm font-semibold text-navy dark:text-white"
+                >
                   How can we help?
                 </label>
                 <textarea
@@ -150,7 +169,9 @@ export default function ContactSection() {
                   onChange={handleChange}
                   className="mt-1 block w-full rounded-xl border-lavender/40 bg-white/90 px-3 py-2 text-navy shadow-sm focus:border-peach focus:outline-none focus:ring-2 focus:ring-peach/60 dark:border-lavender/50 dark:bg-surface dark:text-white"
                   aria-invalid={Boolean(errors.message)}
-                  aria-describedby={errors.message ? "message-error" : undefined}
+                  aria-describedby={
+                    errors.message ? "message-error" : undefined
+                  }
                   required
                 />
                 {errors.message ? (
@@ -176,7 +197,7 @@ export default function ContactSection() {
                 disabled={isSubmitting}
                 data-analytics="cta-contact-submit"
               >
-                {isSubmitting ? "Sending…" : "Request an appointment"}
+                {isSubmitting ? "Sendingï¿½" : "Request an appointment"}
               </button>
 
               <div
@@ -204,7 +225,9 @@ export default function ContactSection() {
                   <span className="text-lg font-semibold text-navy dark:text-white">
                     {method.value}
                   </span>
-                  <span className="text-sm text-navy/80 dark:text-lavender/80">{method.description}</span>
+                  <span className="text-sm text-navy/80 dark:text-lavender/80">
+                    {method.description}
+                  </span>
                 </a>
               ))}
             </div>
@@ -237,8 +260,12 @@ export default function ContactSection() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-navy/45 via-transparent to-transparent" />
               <div className="absolute bottom-4 left-4 space-y-1 text-white">
-                <p className="text-xs uppercase tracking-[0.3em] text-peach">Vehicle return</p>
-                <p className="text-lg font-semibold">Detailed, photographed, and ready for pickup</p>
+                <p className="text-xs uppercase tracking-[0.3em] text-peach">
+                  Vehicle return
+                </p>
+                <p className="text-lg font-semibold">
+                  Detailed, photographed, and ready for pickup
+                </p>
               </div>
             </div>
 
@@ -248,15 +275,21 @@ export default function ContactSection() {
               </h4>
               <ul className="mt-3 space-y-2 text-sm text-navy/80 dark:text-lavender/80">
                 {hours.map((item) => (
-                  <li key={item.day} className="flex items-center justify-between">
+                  <li
+                    key={item.day}
+                    className="flex items-center justify-between"
+                  >
                     <span>{item.day}</span>
-                    <span className="font-medium text-navy dark:text-white">{item.time}</span>
+                    <span className="font-medium text-navy dark:text-white">
+                      {item.time}
+                    </span>
                   </li>
                 ))}
               </ul>
             </div>
             <div className="rounded-2xl border border-peach/40 bg-peach/15 p-4 text-sm text-surface shadow-inner dark:border-peach/40 dark:bg-peach/20 dark:text-navy">
-              Same-day shuttle and loaner vehicles available on request. Let us know when scheduling so we can reserve a spot.
+              Same-day shuttle and loaner vehicles available on request. Let us
+              know when scheduling so we can reserve a spot.
             </div>
           </div>
         </div>
