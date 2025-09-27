@@ -1,8 +1,12 @@
 @import "tailwindcss";
 
 @layer base {
-  html {
+  :root {
     scroll-behavior: smooth;
+    --color-navy: 15, 23, 42;
+    --color-lavender: 167, 139, 250;
+    --color-peach: 255, 186, 140;
+    --color-surface: 17, 24, 39;
   }
 
   section[id] {
@@ -10,40 +14,137 @@
   }
 
   body {
-    @apply font-sans text-navy antialiased dark:bg-surface dark:text-white;
-    background-color: rgba(167, 139, 250, 0.1);
+    font-family: theme("fontFamily.sans");
+    -webkit-font-smoothing: antialiased;
+    background-color: rgba(var(--color-lavender), 0.1);
+    color: rgb(var(--color-navy));
+  }
+
+  .dark body {
+    background-color: rgb(var(--color-surface));
+    color: white;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    @apply font-sans tracking-tight text-navy dark:text-white;
+    font-family: theme("fontFamily.sans");
+    letter-spacing: -0.01em;
+    color: rgb(var(--color-navy));
+  }
+
+  .dark h1,
+  .dark h2,
+  .dark h3,
+  .dark h4 {
+    color: white;
   }
 
   ::selection {
-    @apply bg-peach text-surface;
+    background-color: rgba(var(--color-peach), 1);
+    color: rgb(var(--color-surface));
   }
 }
 
 @layer utilities {
-  .card-surface {
-    @apply rounded-3xl border border-lavender/30 bg-white/80 p-6 shadow-xl backdrop-blur-xl dark:border-lavender/40 dark:bg-surface/90 dark:shadow-2xl;
+  .section-shell {
+    width: min(92%, 70rem);
+    margin-inline: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding-inline: 1rem;
   }
 
-  .section-shell {
-    @apply mx-auto flex w-[min(92%,70rem)] flex-col gap-6 px-4 sm:gap-8;
+  @media (min-width: 640px) {
+    .section-shell {
+      gap: 2rem;
+    }
   }
 
   .section-kicker {
-    @apply text-xs font-semibold uppercase tracking-[0.35em] text-peach;
+    text-transform: uppercase;
+    letter-spacing: 0.35em;
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: rgb(var(--color-peach));
+  }
+
+  .card-surface {
+    border-radius: 1.5rem;
+    border: 1px solid rgba(var(--color-lavender), 0.3);
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 1.5rem;
+    box-shadow: 0 25px 45px -25px rgba(var(--color-navy), 0.25);
+    backdrop-filter: blur(24px);
+  }
+
+  .dark .card-surface {
+    border-color: rgba(var(--color-lavender), 0.4);
+    background-color: rgba(var(--color-surface), 0.9);
+    box-shadow: 0 25px 45px -25px rgba(0, 0, 0, 0.6);
   }
 
   .accent-button {
-    @apply inline-flex items-center justify-center rounded-full bg-peach px-6 py-3 text-sm font-semibold text-surface shadow-lg transition hover:bg-peach/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-peach/70;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background-color: rgba(var(--color-peach), 1);
+    color: rgb(var(--color-surface));
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition:
+      background-color 150ms ease,
+      box-shadow 150ms ease,
+      transform 150ms ease;
+    box-shadow: 0 18px 32px -20px rgba(var(--color-peach), 0.6);
+  }
+
+  .accent-button:hover {
+    background-color: #f8a663;
+  }
+
+  .accent-button:focus-visible {
+    outline: 2px solid rgba(var(--color-peach), 0.7);
+    outline-offset: 2px;
   }
 
   .accent-outline {
-    @apply inline-flex items-center justify-center rounded-full border border-lavender px-6 py-3 text-sm font-semibold text-navy transition hover:border-peach hover:text-peach dark:border-lavender/60 dark:text-white dark:hover:border-peach dark:hover:text-peach;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid rgba(var(--color-lavender), 0.45);
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: rgb(var(--color-navy));
+    transition:
+      border-color 150ms ease,
+      color 150ms ease,
+      transform 150ms ease;
+  }
+
+  .accent-outline:hover {
+    border-color: rgba(var(--color-peach), 1);
+    color: rgba(var(--color-peach), 1);
+  }
+
+  .accent-outline:focus-visible {
+    outline: 2px solid rgba(var(--color-peach), 0.7);
+    outline-offset: 2px;
+  }
+
+  .dark .accent-outline {
+    border-color: rgba(var(--color-lavender), 0.6);
+    color: white;
+  }
+
+  .dark .accent-outline:hover {
+    border-color: rgba(var(--color-peach), 1);
+    color: rgba(var(--color-peach), 1);
   }
 }
