@@ -1,6 +1,11 @@
-export default function MobileMenu({ links = [], onNavigate, extra }) {
+export default function MobileMenu({ links = [], onNavigate, extra, open = false }) {
   return (
-    <div className="md:hidden border-t border-lavender/30 bg-white/95 backdrop-blur dark:border-lavender/60 dark:bg-surface/90">
+    <div
+      id="mobile-menu"
+      hidden={!open}
+      aria-hidden={!open}
+      className="md:hidden border-t border-lavender/30 bg-white/95 backdrop-blur dark:border-lavender/60 dark:bg-surface/90"
+    >
       <div className="mx-auto flex w-[min(96%,26rem)] flex-col gap-4 px-4 py-4">
         <div className="grid gap-3">
           {links.map((l) => (

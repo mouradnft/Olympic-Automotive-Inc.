@@ -43,7 +43,7 @@ export default function Navbar({
             </NavLink>
           ))}
           <ThemeToggle />
-          <a href="#contact" className="accent-button">
+          <a href="#contact" className="accent-button" data-analytics="cta-nav-contact">
             Book service
           </a>
         </div>
@@ -54,24 +54,24 @@ export default function Navbar({
         </div>
       </div>
 
-      {open && (
-        <MobileMenu
-          links={links}
-          onNavigate={() => setOpen(false)}
-          extra={
-            <div className="mt-4 flex flex-col gap-3">
-              <ThemeToggle />
-              <a
-                href="#contact"
-                onClick={() => setOpen(false)}
-                className="accent-button justify-center"
-              >
-                Book service
-              </a>
-            </div>
-          }
-        />
-      )}
+      <MobileMenu
+        open={open}
+        links={links}
+        onNavigate={() => setOpen(false)}
+        extra={
+          <div className="mt-4 flex flex-col gap-3">
+            <ThemeToggle />
+            <a
+              href="#contact"
+              onClick={() => setOpen(false)}
+              className="accent-button justify-center"
+              data-analytics="cta-nav-contact-mobile"
+            >
+              Book service
+            </a>
+          </div>
+        }
+      />
     </nav>
   );
 }
