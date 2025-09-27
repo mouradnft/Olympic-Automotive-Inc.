@@ -16,6 +16,7 @@ export default function Navbar({
 }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState("home");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -23,6 +24,31 @@ export default function Navbar({
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    const sectionElements = links
+      .map((link) => {
+        if (!link.href.startsWith("#")) return null;
+        return document.querySelector(link.href);
+      })
+      .filter(Boolean);
+
+    if (!sectionElements.length) return undefined;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveId(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: "-40% 0px -50% 0px", threshold: 0 }
+    );
+
+    sectionElements.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, [links]);
 
   const navClass = [
     "sticky top-0 z-50 border-b transition-all duration-300",
@@ -37,11 +63,14 @@ export default function Navbar({
         <Brand>{brand}</Brand>
 
         <div className="hidden items-center gap-6 md:flex">
-          {links.map((l) => (
-            <NavLink key={l.name} href={l.href}>
-              {l.name}
-            </NavLink>
-          ))}
+          {links.map((l) => {
+            const cleanId = l.href.replace(/^#/, "");
+            return (
+              <NavLink key={l.name} href={l.href} isActive={activeId === cleanId}>
+                {l.name}
+              </NavLink>
+            );
+          })}
           <ThemeToggle />
           <a href="#contact" className="accent-button" data-analytics="cta-nav-contact">
             Book service
