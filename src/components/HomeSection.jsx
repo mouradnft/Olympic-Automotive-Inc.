@@ -10,12 +10,12 @@ export default function HomeSection() {
   const inspectionImage = "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80";
 
   return (
-    <section id="home" className="relative">
+    <section id="home" aria-labelledby="home-title" className="relative">
       <div className="absolute inset-x-0 -top-32 -z-10 h-72 bg-[radial-gradient(circle_at_top,rgba(15,23,42,0.32),transparent_65%)] dark:bg-[radial-gradient(circle_at_top,rgba(17,24,39,0.45),transparent_60%)]" />
       <div className="section-shell py-12 lg:flex-row lg:items-center lg:py-16">
         <div className="max-w-2xl space-y-6">
           <p className="section-kicker">Precision service, trusted care</p>
-          <h1 className="text-4xl font-bold tracking-tight text-navy dark:text-white sm:text-5xl">
+          <h1 id="home-title" className="text-4xl font-bold tracking-tight text-navy dark:text-white sm:text-5xl">
             Keep your vehicle performing like new.
           </h1>
           <p className="text-lg text-navy/80 dark:text-lavender/80">

@@ -36,12 +36,12 @@ export default function AboutSection() {
   const teamImage = "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80";
 
   return (
-    <section id="about" className="relative">
+    <section id="about" aria-labelledby="about-title" className="relative">
       <div className="section-shell py-12">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-start">
           <div className="space-y-6">
             <p className="section-kicker">About the shop</p>
-            <h2 className="text-3xl font-semibold text-navy dark:text-white sm:text-4xl">
+            <h2 id="about-title" className="text-3xl font-semibold text-navy dark:text-white sm:text-4xl">
               A technician-led shop built around trust
             </h2>
             <p className="text-base text-navy/80 dark:text-lavender/80">

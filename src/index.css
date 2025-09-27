@@ -1,6 +1,14 @@
 @import 'tailwindcss';
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+
   body {
     @apply font-sans bg-lavender/10 text-navy antialiased dark:bg-surface dark:text-white;
   }

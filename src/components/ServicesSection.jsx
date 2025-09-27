@@ -31,12 +31,12 @@ export default function ServicesSection() {
   ];
 
   return (
-    <section id="services" className="relative">
+    <section id="services" aria-labelledby="services-title" className="relative">
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-lavender/30 to-transparent dark:via-surface/40" />
       <div className="section-shell py-12">
         <div className="max-w-2xl space-y-4">
           <p className="section-kicker">Service catalog</p>
-          <h2 className="text-3xl font-semibold text-navy dark:text-white sm:text-4xl">
+          <h2 id="services-title" className="text-3xl font-semibold text-navy dark:text-white sm:text-4xl">
             Services engineered for long-term performance
           </h2>
           <p className="text-base text-navy/80 dark:text-lavender/80">

@@ -24,12 +24,12 @@ export default function ContactSection() {
   const detailImage = "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=800&q=80";
 
   return (
-    <section id="contact" className="relative">
+    <section id="contact" aria-labelledby="contact-title" className="relative">
       <div className="section-shell py-12">
         <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-start">
           <div className="space-y-6">
             <p className="section-kicker">Contact</p>
-            <h2 className="text-3xl font-semibold text-navy dark:text-white sm:text-4xl">
+            <h2 id="contact-title" className="text-3xl font-semibold text-navy dark:text-white sm:text-4xl">
               Ready when you are
             </h2>
             <p className="text-base text-navy/80 dark:text-lavender/80">
