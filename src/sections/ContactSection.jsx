@@ -1,3 +1,4 @@
+import { useState } from "react";
 import contactBay from "../assets/images/contact-bay.jpg";
 import contactDetail from "../assets/images/contact-detail.jpg";
 
@@ -23,6 +24,55 @@ export default function ContactSection() {
     { day: "Sunday", time: "Closed" },
   ];
 
+  const [formData, setFormData] = useState({ name: "", email: "", message: "", company: "" });
+  const [errors, setErrors] = useState({});
+  const [status, setStatus] = useState("idle");
+  const [feedback, setFeedback] = useState("");
+
+  const handleChange = (event) => {
+    const { name, value } = event.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+    setErrors((prev) => ({ ...prev, [name]: "" }));
+  };
+
+  const validate = () => {
+    const nextErrors = {};
+    if (!formData.name.trim()) {
+      nextErrors.name = "Name is required.";
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      nextErrors.email = "Enter a valid email.";
+    }
+    if (!formData.message.trim()) {
+      nextErrors.message = "Tell us how we can help.";
+    }
+    return nextErrors;
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    if (formData.company.trim()) {
+      setFeedback("Form submission blocked.");
+      return;
+    }
+    const nextErrors = validate();
+    if (Object.keys(nextErrors).length) {
+      setErrors(nextErrors);
+      setFeedback("Please fix the highlighted fields.");
+      return;
+    }
+    setStatus("submitting");
+    setFeedback("Sending your request…");
+
+    window.setTimeout(() => {
+      setStatus("success");
+      setFeedback("Thanks! We'll confirm your appointment shortly.");
+      setFormData({ name: "", email: "", message: "", company: "" });
+    }, 900);
+  };
+
+  const isSubmitting = status === "submitting";
+
   return (
     <section id="contact" aria-labelledby="contact-title" className="relative">
       <div className="section-shell py-12">
@@ -36,12 +86,117 @@ export default function ContactSection() {
               Book online or reach out directly. We will confirm your appointment, send a digital intake form, and tailor the inspection to your vehicle history.
             </p>
 
+            <form
+              className="card-surface space-y-4"
+              onSubmit={handleSubmit}
+              noValidate
+              aria-describedby="contact-feedback"
+            >
+              <div>
+                <label htmlFor="name" className="text-sm font-semibold text-navy dark:text-white">
+                  Name
+                </label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  autoComplete="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  className="mt-1 block w-full rounded-xl border-lavender/40 bg-white/90 px-3 py-2 text-navy shadow-sm focus:border-peach focus:outline-none focus:ring-2 focus:ring-peach/60 dark:border-lavender/50 dark:bg-surface dark:text-white"
+                  aria-invalid={Boolean(errors.name)}
+                  aria-describedby={errors.name ? "name-error" : undefined}
+                  required
+                />
+                {errors.name ? (
+                  <p id="name-error" className="mt-1 text-xs text-peach">
+                    {errors.name}
+                  </p>
+                ) : null}
+              </div>
+
+              <div>
+                <label htmlFor="email" className="text-sm font-semibold text-navy dark:text-white">
+                  Email
+                </label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autoComplete="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  className="mt-1 block w-full rounded-xl border-lavender/40 bg-white/90 px-3 py-2 text-navy shadow-sm focus:border-peach focus:outline-none focus:ring-2 focus:ring-peach/60 dark:border-lavender/50 dark:bg-surface dark:text-white"
+                  aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? "email-error" : undefined}
+                  required
+                />
+                {errors.email ? (
+                  <p id="email-error" className="mt-1 text-xs text-peach">
+                    {errors.email}
+                  </p>
+                ) : null}
+              </div>
+
+              <div>
+                <label htmlFor="message" className="text-sm font-semibold text-navy dark:text-white">
+                  How can we help?
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={4}
+                  value={formData.message}
+                  onChange={handleChange}
+                  className="mt-1 block w-full rounded-xl border-lavender/40 bg-white/90 px-3 py-2 text-navy shadow-sm focus:border-peach focus:outline-none focus:ring-2 focus:ring-peach/60 dark:border-lavender/50 dark:bg-surface dark:text-white"
+                  aria-invalid={Boolean(errors.message)}
+                  aria-describedby={errors.message ? "message-error" : undefined}
+                  required
+                />
+                {errors.message ? (
+                  <p id="message-error" className="mt-1 text-xs text-peach">
+                    {errors.message}
+                  </p>
+                ) : null}
+              </div>
+
+              <input
+                type="text"
+                name="company"
+                value={formData.company}
+                onChange={handleChange}
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+              />
+
+              <button
+                type="submit"
+                className="accent-button justify-center disabled:cursor-not-allowed disabled:opacity-60"
+                disabled={isSubmitting}
+                data-analytics="cta-contact-submit"
+              >
+                {isSubmitting ? "Sending…" : "Request an appointment"}
+              </button>
+
+              <div
+                id="contact-feedback"
+                role="status"
+                aria-live="polite"
+                className="text-sm text-navy/70 dark:text-lavender/70"
+              >
+                {feedback}
+              </div>
+            </form>
+
             <div className="grid gap-4 sm:grid-cols-2">
               {contactMethods.map((method) => (
                 <a
                   key={method.label}
                   href={method.href}
                   className="card-surface flex flex-col gap-2 transition hover:-translate-y-1 hover:shadow-2xl"
+                  rel="noopener"
+                  data-analytics={`cta-contact-${method.label.toLowerCase()}`}
                 >
                   <span className="text-xs font-semibold uppercase tracking-[0.3em] text-peach">
                     {method.label}
