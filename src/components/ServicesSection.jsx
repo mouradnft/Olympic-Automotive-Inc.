@@ -32,14 +32,14 @@ export default function ServicesSection() {
 
   return (
     <section id="services" className="relative">
-      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-[#d6d8ff]/30 to-transparent dark:via-[#2d3250]/40" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-lavender/30 to-transparent dark:via-surface/40" />
       <div className="section-shell py-12">
         <div className="max-w-2xl space-y-4">
           <p className="section-kicker">Service catalog</p>
-          <h2 className="text-3xl font-semibold text-[#1b1f3b] dark:text-white sm:text-4xl">
+          <h2 className="text-3xl font-semibold text-navy dark:text-white sm:text-4xl">
             Services engineered for long-term performance
           </h2>
-          <p className="text-base text-[#424769] dark:text-[#d5d8ff]">
+          <p className="text-base text-navy/80 dark:text-lavender/80">
             Every repair comes with a photographic inspection report, priority updates, and honest recommendations aligned with your driving style.
           </p>
         </div>
@@ -47,30 +47,30 @@ export default function ServicesSection() {
         <div className="grid gap-6 md:grid-cols-2">
           {services.map((service, index) => (
             <article key={service.title} className="card-surface flex flex-col gap-4 overflow-hidden">
-              <div className="relative -mx-6 -mt-6 h-40 overflow-hidden rounded-[1.7rem] bg-[#1b1f3b]/80">
+              <div className="relative -mx-6 -mt-6 h-40 overflow-hidden rounded-[1.7rem] bg-navy/80">
                 <img
                   src={service.image}
                   alt={service.title}
                   className="h-full w-full object-cover opacity-90"
                   loading="lazy"
                 />
-                <span className="absolute inset-0 bg-gradient-to-t from-[#1b1f3b]/70 via-transparent" />
-                <span className="absolute bottom-4 left-4 inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-white/90 text-sm font-semibold text-[#2d3250] shadow-sm">
+                <span className="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent" />
+                <span className="absolute bottom-4 left-4 inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-white/90 text-sm font-semibold text-surface/80 shadow-sm">
                   {String(index + 1).padStart(2, "0")}
                 </span>
               </div>
 
-              <h3 className="text-xl font-semibold text-[#1b1f3b] dark:text-white">
+              <h3 className="text-xl font-semibold text-navy dark:text-white">
                 {service.title}
               </h3>
-              <p className="text-sm leading-6 text-[#424769] dark:text-[#d5d8ff]">
+              <p className="text-sm leading-6 text-navy/80 dark:text-lavender/80">
                 {service.description}
               </p>
-              <ul className="mt-auto flex flex-wrap gap-2 text-xs text-[#f9b17a]">
+              <ul className="mt-auto flex flex-wrap gap-2 text-xs text-peach">
                 {service.highlights.map((item) => (
                   <li
                     key={item}
-                    className="rounded-full border border-[#f9b17a]/40 bg-[#f9b17a]/10 px-3 py-1 dark:border-[#f9b17a]/50 dark:bg-[#f9b17a]/15"
+                    className="rounded-full border border-peach/40 bg-peach/10 px-3 py-1 dark:border-peach/50 dark:bg-peach/15"
                   >
                     {item}
                   </li>

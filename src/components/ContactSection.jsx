@@ -29,10 +29,10 @@ export default function ContactSection() {
         <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:items-start">
           <div className="space-y-6">
             <p className="section-kicker">Contact</p>
-            <h2 className="text-3xl font-semibold text-[#1b1f3b] dark:text-white sm:text-4xl">
+            <h2 className="text-3xl font-semibold text-navy dark:text-white sm:text-4xl">
               Ready when you are
             </h2>
-            <p className="text-base text-[#424769] dark:text-[#d5d8ff]">
+            <p className="text-base text-navy/80 dark:text-lavender/80">
               Book online or reach out directly. We will confirm your appointment, send a digital intake form, and tailor the inspection to your vehicle history.
             </p>
 
@@ -41,62 +41,62 @@ export default function ContactSection() {
                 <a
                   key={method.label}
                   href={method.href}
-                  className="card-surface flex flex-col gap-2 transition hover:-translate-y-1 hover:shadow-2xl hover:shadow-[#2d3250]/30"
+                  className="card-surface flex flex-col gap-2 transition hover:-translate-y-1 hover:shadow-2xl"
                 >
-                  <span className="text-xs font-semibold uppercase tracking-[0.3em] text-[#f9b17a]">
+                  <span className="text-xs font-semibold uppercase tracking-[0.3em] text-peach">
                     {method.label}
                   </span>
-                  <span className="text-lg font-semibold text-[#1b1f3b] dark:text-white">
+                  <span className="text-lg font-semibold text-navy dark:text-white">
                     {method.value}
                   </span>
-                  <span className="text-sm text-[#424769] dark:text-[#d5d8ff]">{method.description}</span>
+                  <span className="text-sm text-navy/80 dark:text-lavender/80">{method.description}</span>
                 </a>
               ))}
             </div>
 
-            <div className="relative overflow-hidden rounded-[2rem] border border-[#676f9d]/40 shadow-lg shadow-[#2d3250]/20 dark:border-[#424769] dark:shadow-black/40">
+            <div className="relative overflow-hidden rounded-[2rem] border border-lavender/40 shadow-lg dark:border-lavender/60 dark:shadow-black/40">
               <img
                 src={bayImage}
                 alt="Customer vehicle staged in the Olympic Automotive service bay"
                 className="h-48 w-full object-cover"
                 loading="lazy"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1b1f3b]/45 via-transparent to-transparent" />
-              <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-[#2d3250] shadow-sm">
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/45 via-transparent to-transparent" />
+              <span className="absolute bottom-4 left-4 rounded-full bg-white/90 px-4 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-surface shadow-sm">
                 Service bay
               </span>
             </div>
           </div>
 
           <div className="card-surface flex flex-col gap-6">
-            <div className="relative overflow-hidden rounded-3xl border border-[#676f9d]/40 bg-[#f5f6ff]/70 dark:border-[#424769] dark:bg-[#272b47]">
+            <div className="relative overflow-hidden rounded-3xl border border-lavender/40 bg-lavender/20 dark:border-lavender/60 dark:bg-surface">
               <img
                 src={detailImage}
                 alt="Technician detailing a vehicle after service"
                 className="h-52 w-full object-cover opacity-95"
                 loading="lazy"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1b1f3b]/45 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-navy/45 via-transparent to-transparent" />
               <div className="absolute bottom-4 left-4 space-y-1 text-white">
-                <p className="text-xs uppercase tracking-[0.3em] text-[#f9b17a]">Vehicle return</p>
+                <p className="text-xs uppercase tracking-[0.3em] text-peach">Vehicle return</p>
                 <p className="text-lg font-semibold">Detailed, photographed, and ready for pickup</p>
               </div>
             </div>
 
             <div>
-              <h4 className="text-sm font-semibold uppercase tracking-[0.3em] text-[#f9b17a]">
+              <h4 className="text-sm font-semibold uppercase tracking-[0.3em] text-peach">
                 Service hours
               </h4>
-              <ul className="mt-3 space-y-2 text-sm text-[#424769] dark:text-[#d5d8ff]">
+              <ul className="mt-3 space-y-2 text-sm text-navy/80 dark:text-lavender/80">
                 {hours.map((item) => (
                   <li key={item.day} className="flex items-center justify-between">
                     <span>{item.day}</span>
-                    <span className="font-medium text-[#1b1f3b] dark:text-white">{item.time}</span>
+                    <span className="font-medium text-navy dark:text-white">{item.time}</span>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="rounded-2xl border border-[#f9b17a]/40 bg-[#f9b17a]/15 p-4 text-sm text-[#2d3250] shadow-inner dark:border-[#f9b17a]/40 dark:bg-[#f9b17a]/20 dark:text-[#1b1f3b]">
+            <div className="rounded-2xl border border-peach/40 bg-peach/15 p-4 text-sm text-surface shadow-inner dark:border-peach/40 dark:bg-peach/20 dark:text-navy">
               Same-day shuttle and loaner vehicles available on request. Let us know when scheduling so we can reserve a spot.
             </div>
           </div>

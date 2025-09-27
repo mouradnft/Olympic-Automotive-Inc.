@@ -33,7 +33,7 @@ export default function ThemeToggle({ className = "" }) {
   const activeLabel = useMemo(() => OPTIONS.find((o) => o.value === theme)?.label ?? "Auto", [theme]);
 
   const containerClasses = [
-    "flex items-center gap-2 rounded-2xl border border-[#676f9d]/60 bg-white/70 px-2 py-1 text-xs font-medium text-[#424769] shadow-sm shadow-[#2d3250]/10 backdrop-blur dark:border-[#424769] dark:bg-[#2d3250]/80 dark:text-[#d5d8ff]",
+    "flex items-center gap-2 rounded-2xl border border-lavender/60 bg-white/70 px-2 py-1 text-xs font-medium text-navy/80 shadow-sm backdrop-blur dark:border-lavender/60 dark:bg-surface/80 dark:text-lavender/80",
     className,
   ]
     .filter(Boolean)
@@ -41,11 +41,11 @@ export default function ThemeToggle({ className = "" }) {
 
   return (
     <div className={containerClasses}>
-      <span className="hidden text-[0.65rem] uppercase tracking-[0.2em] text-[#f9b17a] sm:inline">
+      <span className="hidden text-[0.65rem] uppercase tracking-[0.2em] text-peach sm:inline">
         Theme
       </span>
       <div
-        className="inline-flex overflow-hidden rounded-xl border border-[#676f9d]/50 bg-white/80 text-[0.7rem] shadow-inner dark:border-[#424769] dark:bg-[#272b47]"
+        className="inline-flex overflow-hidden rounded-xl border border-lavender/50 bg-white/80 text-[0.7rem] shadow-inner dark:border-lavender/60 dark:bg-surface"
         role="radiogroup"
         aria-label="Theme"
         aria-live="polite"
@@ -54,10 +54,10 @@ export default function ThemeToggle({ className = "" }) {
         {OPTIONS.map((option) => {
           const isActive = theme === option.value;
           const optionClasses = [
-            "px-2.5 py-1 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f9b17a] sm:text-sm",
+            "px-2.5 py-1 text-xs font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-peach sm:text-sm",
             isActive
-              ? "bg-[#f9b17a] text-[#1b1f3b] shadow-sm shadow-[#f9b17a]/40"
-              : "text-[#424769] hover:text-[#f9b17a] dark:text-[#d5d8ff] dark:hover:text-[#f9b17a]",
+              ? "bg-peach text-surface shadow-sm"
+              : "text-navy/80 hover:text-peach dark:text-lavender/80 dark:hover:text-peach",
           ].join(" ");
 
           return (

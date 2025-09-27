@@ -41,58 +41,58 @@ export default function AboutSection() {
         <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] lg:items-start">
           <div className="space-y-6">
             <p className="section-kicker">About the shop</p>
-            <h2 className="text-3xl font-semibold text-[#1b1f3b] dark:text-white sm:text-4xl">
+            <h2 className="text-3xl font-semibold text-navy dark:text-white sm:text-4xl">
               A technician-led shop built around trust
             </h2>
-            <p className="text-base text-[#424769] dark:text-[#d5d8ff]">
+            <p className="text-base text-navy/80 dark:text-lavender/80">
               We believe drivers deserve clarity. From the first inspection photo to the post-service check-in, our goal is to give you confidence in every mile ahead.
             </p>
 
-            <ol className="relative space-y-6 border-l border-[#d6d8ff]/40 pl-6 dark:border-[#424769]">
+            <ol className="relative space-y-6 border-l border-lavender/40 pl-6 dark:border-lavender/60">
               {milestones.map((item) => (
                 <li key={item.year} className="relative space-y-1">
-                  <div className="absolute -left-[13px] h-3 w-3 rounded-full border border-white bg-[#f9b17a] shadow dark:border-[#13162b]" />
-                  <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#f9b17a]">
+                  <div className="absolute -left-[13px] h-3 w-3 rounded-full border border-white bg-peach shadow dark:border-surface" />
+                  <p className="text-xs font-semibold uppercase tracking-[0.25em] text-peach">
                     {item.year}
                   </p>
-                  <h3 className="text-lg font-semibold text-[#1b1f3b] dark:text-white">
+                  <h3 className="text-lg font-semibold text-navy dark:text-white">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-[#424769] dark:text-[#d5d8ff]">{item.detail}</p>
+                  <p className="text-sm text-navy/80 dark:text-lavender/80">{item.detail}</p>
                 </li>
               ))}
             </ol>
           </div>
 
           <div className="space-y-5">
-            <div className="relative overflow-hidden rounded-[2.25rem] border border-[#676f9d]/40 shadow-2xl shadow-[#2d3250]/25 dark:border-[#424769] dark:shadow-black/40">
+            <div className="relative overflow-hidden rounded-[2.25rem] border border-lavender/40 shadow-2xl dark:border-lavender/60 dark:shadow-black/40">
               <img
                 src={shopImage}
                 alt="Olympic Automotive technicians servicing vehicles"
                 className="h-64 w-full object-cover"
                 loading="lazy"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#1b1f3b]/55 via-transparent to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/55 via-transparent to-transparent" />
             </div>
             <div className="card-surface flex items-center gap-4">
               <img
                 src={teamImage}
                 alt="Lead technicians collaborating in the service bay"
-                className="h-20 w-20 rounded-2xl object-cover shadow-md shadow-[#2d3250]/20"
+                className="h-20 w-20 rounded-2xl object-cover shadow-md"
                 loading="lazy"
               />
-              <div className="space-y-2 text-sm text-[#424769] dark:text-[#d5d8ff]">
-                <p className="font-semibold text-[#1b1f3b] dark:text-white">Meet the team</p>
+              <div className="space-y-2 text-sm text-navy/80 dark:text-lavender/80">
+                <p className="font-semibold text-navy dark:text-white">Meet the team</p>
                 <p>Our advisors and technicians collaborate on every job card so nothing gets missed.</p>
               </div>
             </div>
             <div className="space-y-4">
               {values.map((item) => (
                 <article key={item.title} className="card-surface space-y-2">
-                  <h3 className="text-lg font-semibold text-[#1b1f3b] dark:text-white">
+                  <h3 className="text-lg font-semibold text-navy dark:text-white">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-[#424769] dark:text-[#d5d8ff]">{item.detail}</p>
+                  <p className="text-sm text-navy/80 dark:text-lavender/80">{item.detail}</p>
                 </article>
               ))}
             </div>

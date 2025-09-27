@@ -27,8 +27,8 @@ export default function Navbar({
   const navClass = [
     "sticky top-0 z-50 border-b transition-all duration-300",
     scrolled
-      ? "backdrop-blur bg-white/80 shadow-lg dark:bg-[#1a1d34]/90 border-[#d6d8ff]/30 dark:border-[#424769]"
-      : "bg-white/40 dark:bg-[#1a1d34]/60 border-transparent",
+      ? "backdrop-blur bg-white/80 shadow-lg dark:bg-surface/90 border-lavender/30 dark:border-lavender/60"
+      : "bg-white/40 dark:bg-surface/60 border-transparent",
   ].join(" ");
 
   return (
