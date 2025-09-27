@@ -102,6 +102,12 @@ export default function AboutSection() {
             </div>
           </div>
         </div>
+
+        <div className="mt-10">
+          <a href="#contact" className="accent-button" data-analytics="cta-about-contact">
+            Schedule a consultation
+          </a>
+        </div>
       </div>
     </section>
   );

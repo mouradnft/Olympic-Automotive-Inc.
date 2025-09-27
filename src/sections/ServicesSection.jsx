@@ -94,6 +94,12 @@ export default function ServicesSection() {
             </article>
           ))}
         </div>
+
+        <div className="mt-10">
+          <a href="#contact" className="accent-button" data-analytics="cta-services-contact">
+            Book inspection
+          </a>
+        </div>
       </div>
     </section>
   );
