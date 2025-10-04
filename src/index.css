@@ -7,6 +7,11 @@
     --color-lavender: 167, 139, 250;
     --color-peach: 255, 186, 140;
     --color-surface: 17, 24, 39;
+    --lift-dim: .85;
+    --lift-scale: 1.02;
+    --lift-translate: -2px;
+    --lift-shadow: 0 12px 24px rgb(0 0 0 / .18);
+    --lift-duration: .20s;
   }
 
   section[id] {
@@ -20,11 +25,6 @@
     color: rgb(var(--color-navy));
   }
 
-  .dark body {
-    background-color: rgb(var(--color-surface));
-    color: white;
-  }
-
   h1,
   h2,
   h3,
@@ -32,13 +32,6 @@
     font-family: theme("fontFamily.sans");
     letter-spacing: -0.01em;
     color: rgb(var(--color-navy));
-  }
-
-  .dark h1,
-  .dark h2,
-  .dark h3,
-  .dark h4 {
-    color: white;
   }
 
   ::selection {
@@ -73,17 +66,11 @@
 
   .card-surface {
     border-radius: 1.5rem;
-    border: 1px solid rgba(var(--color-lavender), 0.3);
-    background-color: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(148, 163, 184, 0.7);
+    background-color: rgba(255, 255, 255, 0.9);
     padding: 1.5rem;
     box-shadow: 0 25px 45px -25px rgba(var(--color-navy), 0.25);
-    backdrop-filter: blur(24px);
-  }
-
-  .dark .card-surface {
-    border-color: rgba(var(--color-lavender), 0.4);
-    background-color: rgba(var(--color-surface), 0.9);
-    box-shadow: 0 25px 45px -25px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
   }
 
   .accent-button {
@@ -92,7 +79,7 @@
     justify-content: center;
     border-radius: 9999px;
     background-color: rgba(var(--color-peach), 1);
-    color: rgb(var(--color-surface));
+    color: #111827;
     padding: 0.75rem 1.5rem;
     font-size: 0.875rem;
     font-weight: 600;
@@ -117,11 +104,12 @@
     align-items: center;
     justify-content: center;
     border-radius: 9999px;
-    border: 1px solid rgba(var(--color-lavender), 0.45);
+    border: 1px solid rgba(var(--color-peach), 0.4);
     padding: 0.75rem 1.5rem;
     font-size: 0.875rem;
     font-weight: 600;
-    color: rgb(var(--color-navy));
+    color: #111827;
+    background-color: transparent;
     transition:
       border-color 150ms ease,
       color 150ms ease,
@@ -134,17 +122,116 @@
   }
 
   .accent-outline:focus-visible {
-    outline: 2px solid rgba(var(--color-peach), 0.7);
+    outline: 2px solid rgba(var(--color-peach), 0.6);
     outline-offset: 2px;
   }
+}
 
-  .dark .accent-outline {
-    border-color: rgba(var(--color-lavender), 0.6);
-    color: white;
-  }
+/* === Showcase Section helpers === */
+@keyframes marquee-move {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee {
+  width: max-content;
+  animation: marquee-move 24s linear infinite;
+}
 
-  .dark .accent-outline:hover {
-    border-color: rgba(var(--color-peach), 1);
-    color: rgba(var(--color-peach), 1);
+/* Subtle gradient "frame" on cards */
+.fancy-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5rem;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(var(--color-peach), .5), rgba(var(--color-lavender), .4), transparent);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+  opacity: .7;
+}
+.icon-blob {
+  background:
+    radial-gradient(120% 120% at 10% 10%, rgba(var(--color-lavender), .35), transparent 60%),
+    radial-gradient(120% 120% at 90% 20%, rgba(var(--color-peach), .35), transparent 60%);
+  border: 1px solid color-mix(in oklab, rgba(0,0,0,.2) 60%, transparent);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee { animation: none; transform: none; }
+}
+/* === Global Hover Micro-Interactions === */
+:root{
+  --anim-ease: cubic-bezier(.2,.7,.2,1);
+  --anim-fast: .18s;
+  --anim-med: .28s;
+  --shadow-soft: 0 10px 20px rgba(15,23,42,.10);
+  --shadow-strong: 0 22px 36px -12px rgba(15,23,42,.22);
+}
+
+/* Generic interactive baseline */
+a, button, [role="button"], .accent-button, .accent-outline {
+  transition:
+    transform var(--anim-fast) var(--anim-ease),
+    box-shadow var(--anim-fast) var(--anim-ease),
+    background-color var(--anim-fast) var(--anim-ease),
+    color var(--anim-fast) var(--anim-ease),
+    border-color var(--anim-fast) var(--anim-ease);
+  transform: translateZ(0);
+}
+
+/* Buttons – soft lift */
+.accent-button:hover { transform: translateY(-2px); box-shadow: var(--shadow-strong); }
+.accent-outline:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft); }
+
+/* Cards – gentle lift on hover/focus */
+.card-surface,
+.fancy-card {
+  transition:
+    transform var(--anim-med) var(--anim-ease),
+    box-shadow var(--anim-med) var(--anim-ease);
+}
+.card-surface:hover,
+.card-surface:focus-within,
+.fancy-card:hover,
+.fancy-card:focus-within {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-strong);
+}
+
+/* Link underline grow (apply with .hover-underline on link text span) */
+.hover-underline {
+  background-image: linear-gradient(currentColor,currentColor);
+  background-position: 0 100%;
+  background-size: 0% 2px;
+  background-repeat: no-repeat;
+  transition: background-size var(--anim-fast) var(--anim-ease);
+}
+a:hover .hover-underline,
+a:focus-visible .hover-underline { background-size: 100% 2px; }
+
+/* Icon nudge (apply to trailing icons) */
+.icon-slide { transition: transform var(--anim-fast) var(--anim-ease); }
+a:hover .icon-slide,
+a:focus-visible .icon-slide { transform: translateX(4px); }
+
+/* Image zoom inside a hovered card (requires a parent with .group) */
+.img-zoom { transition: transform var(--anim-med) var(--anim-ease); transform-origin: center; }
+.group:hover .img-zoom,
+.group:focus-within .img-zoom { transform: scale(1.03); }
+
+/* Prefer reduced motion: keep color/opacity transitions only */
+@media (prefers-reduced-motion: reduce) {
+  a, button, [role="button"], .accent-button, .accent-outline,
+  .card-surface, .fancy-card, .img-zoom, .icon-slide, .hover-underline {
+    transition: background-color .15s ease, color .15s ease, border-color .15s ease, box-shadow .15s ease;
+    transform: none !important;
   }
 }
+
+
+

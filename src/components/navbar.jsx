@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import Brand from "./Brand";
 import NavLink from "./NavLink";
-import ThemeToggle from "./ThemeToggle";
 import MobileToggle from "./MobileToggle";
 import MobileMenu from "./MobileMenu";
 
@@ -27,10 +26,9 @@ export default function Navbar({
 
   useEffect(() => {
     const sectionElements = links
-      .map((link) => {
-        if (!link.href.startsWith("#")) return null;
-        return document.querySelector(link.href);
-      })
+      .map((link) =>
+        link.href.startsWith("#") ? document.querySelector(link.href) : null,
+      )
       .filter(Boolean);
 
     if (!sectionElements.length) return undefined;
@@ -38,9 +36,7 @@ export default function Navbar({
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
-          }
+          if (entry.isIntersecting) setActiveId(entry.target.id);
         });
       },
       { rootMargin: "-40% 0px -50% 0px", threshold: 0 },
@@ -51,15 +47,15 @@ export default function Navbar({
   }, [links]);
 
   const navClass = [
-    "sticky top-0 z-50 border-b transition-all duration-300",
+    "sticky top-0 z-50 border-b transition-all duration-300 backdrop-blur",
     scrolled
-      ? "backdrop-blur bg-white/80 shadow-lg dark:bg-surface/90 border-lavender/30 dark:border-lavender/60"
-      : "bg-white/40 dark:bg-surface/60 border-transparent",
+      ? "bg-white/90 shadow-lg border-slate-200/70"
+      : "bg-white/60 border-transparent",
   ].join(" ");
 
   return (
     <nav className={navClass}>
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 text-slate-900 sm:px-6 lg:px-8">
         <Brand>{brand}</Brand>
 
         <div className="hidden items-center gap-6 md:flex">
@@ -75,18 +71,27 @@ export default function Navbar({
               </NavLink>
             );
           })}
-          <ThemeToggle />
           <a
-            href="#contact"
+            href="https://cal.com/mourad-haddad-169arw"
+            target="_blank"
+            rel="noopener noreferrer"
             className="accent-button"
-            data-analytics="cta-nav-contact"
+            data-analytics="cta-nav-book-online"
           >
-            Book service
+            Book online
           </a>
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
-          <ThemeToggle className="hidden sm:flex" />
+          <a
+            href="https://cal.com/mourad-haddad-169arw"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="accent-outline shrink-0 text-sm"
+            data-analytics="cta-nav-book-online-mobile"
+          >
+            Book online
+          </a>
           <MobileToggle open={open} setOpen={setOpen} />
         </div>
       </div>
@@ -95,20 +100,12 @@ export default function Navbar({
         open={open}
         links={links}
         onNavigate={() => setOpen(false)}
-        extra={
-          <div className="mt-4 flex flex-col gap-3">
-            <ThemeToggle />
-            <a
-              href="#contact"
-              onClick={() => setOpen(false)}
-              className="accent-button justify-center"
-              data-analytics="cta-nav-contact-mobile"
-            >
-              Book service
-            </a>
-          </div>
-        }
       />
     </nav>
   );
 }
+
+
+
+
+

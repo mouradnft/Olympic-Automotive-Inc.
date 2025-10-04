@@ -5,7 +5,7 @@ export default function MobileToggle({ open, setOpen }) {
   return (
     <button
       type="button"
-      className="md:hidden rounded-xl p-2 text-navy/80 transition hover:bg-peach/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-peach dark:text-white dark:hover:bg-white/10"
+      className="md:hidden rounded-xl p-2 text-inherit opacity-80 transition hover:bg-peach/20 hover:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-peach"
       onClick={() => setOpen((v) => !v)}
       aria-label={label}
       aria-expanded={expanded}

@@ -1,5 +1,5 @@
-import aboutShop from "../assets/images/about-shop.jpg";
-import aboutTeam from "../assets/images/about-team.jpg";
+import aboutShop from "@/assets/images/about-shop.jpg";
+import aboutTeam from "@/assets/images/about-team.jpg";
 
 export default function AboutSection() {
   const milestones = [
@@ -49,27 +49,27 @@ export default function AboutSection() {
             <p className="section-kicker">About the shop</p>
             <h2
               id="about-title"
-              className="text-3xl font-semibold text-navy dark:text-white sm:text-4xl"
+              className="text-3xl font-semibold text-navy sm:text-4xl"
             >
               A technician-led shop built around trust
             </h2>
-            <p className="text-base text-navy/80 dark:text-lavender/80">
+            <p className="text-base text-navy/80">
               We believe drivers deserve clarity. From the first inspection
               photo to the post-service check-in, our goal is to give you
               confidence in every mile ahead.
             </p>
 
-            <ol className="relative space-y-6 border-l border-lavender/40 pl-6 dark:border-lavender/60">
+            <ol className="relative space-y-6 border-l border-lavender/40 pl-6">
               {milestones.map((item) => (
                 <li key={item.year} className="relative space-y-1">
-                  <div className="absolute -left-[13px] h-3 w-3 rounded-full border border-white bg-peach shadow dark:border-surface" />
+                  <div className="absolute -left-[13px] h-3 w-3 rounded-full border border-white bg-peach shadow" />
                   <p className="text-xs font-semibold uppercase tracking-[0.25em] text-peach">
                     {item.year}
                   </p>
-                  <h3 className="text-lg font-semibold text-navy dark:text-white">
+                  <h3 className="text-lg font-semibold text-navy">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-navy/80 dark:text-lavender/80">
+                  <p className="text-sm text-navy/80">
                     {item.detail}
                   </p>
                 </li>
@@ -78,7 +78,7 @@ export default function AboutSection() {
           </div>
 
           <div className="space-y-5">
-            <div className="relative overflow-hidden rounded-[2.25rem] border border-lavender/40 shadow-2xl dark:border-lavender/60 dark:shadow-black/40">
+            <div className="relative overflow-hidden rounded-[2.25rem] border border-lavender/40 shadow-2xl">
               <img
                 src={aboutShop}
                 alt="Olympic Automotive technicians servicing vehicles"
@@ -98,8 +98,8 @@ export default function AboutSection() {
                 width="800"
                 height="533"
               />
-              <div className="space-y-2 text-sm text-navy/80 dark:text-lavender/80">
-                <p className="font-semibold text-navy dark:text-white">
+              <div className="space-y-2 text-sm text-navy/80">
+                <p className="font-semibold text-navy">
                   Meet the team
                 </p>
                 <p>
@@ -111,10 +111,10 @@ export default function AboutSection() {
             <div className="space-y-4">
               {values.map((item) => (
                 <article key={item.title} className="card-surface space-y-2">
-                  <h3 className="text-lg font-semibold text-navy dark:text-white">
+                  <h3 className="text-lg font-semibold text-navy">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-navy/80 dark:text-lavender/80">
+                  <p className="text-sm text-navy/80">
                     {item.detail}
                   </p>
                 </article>
@@ -136,3 +136,5 @@ export default function AboutSection() {
     </section>
   );
 }
+
+

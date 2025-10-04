@@ -1,19 +1,20 @@
 import { useState } from "react";
-import contactBay from "../assets/images/contact-bay.jpg";
-import contactDetail from "../assets/images/contact-detail.jpg";
+import contactBay from "@/assets/images/contact-bay.jpg";
+import contactDetail from "@/assets/images/contact-detail.jpg";
+const WEB3FORMS_ACCESS_KEY = "cf540531-7f41-4380-9972-339ec14d211e";
 
 export default function ContactSection() {
   const contactMethods = [
     {
       label: "Call",
-      value: "(000) 000-0000",
-      href: "tel:+10000000000",
+      value: "206-608-8088",
+      href: "tel:+12066088088",
       description: "Speak directly with a service advisor in minutes.",
     },
     {
       label: "Email",
-      value: "service@olympicauto.example",
-      href: "mailto:service@olympicauto.example",
+      value: "olycy2@gmail.com",
+      href: "mailto:olycy2@gmail.com",
       description: "Send repair history or request a custom quote.",
     },
   ];
@@ -27,10 +28,12 @@ export default function ContactSection() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     message: "",
     company: "",
   });
   const [errors, setErrors] = useState({});
+
   const [status, setStatus] = useState("idle");
   const [feedback, setFeedback] = useState("");
 
@@ -48,32 +51,114 @@ export default function ContactSection() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       nextErrors.email = "Enter a valid email.";
     }
+    if (formData.phone.trim() && !/^\+?[0-9\s().-]{7,}$/.test(formData.phone.trim())) {
+      nextErrors.phone = "Enter a valid phone number.";
+    }
     if (!formData.message.trim()) {
       nextErrors.message = "Tell us how we can help.";
     }
     return nextErrors;
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+
+    // Honeypot: if filled, drop silently
     if (formData.company.trim()) {
       setFeedback("Form submission blocked.");
       return;
     }
+
     const nextErrors = validate();
     if (Object.keys(nextErrors).length) {
       setErrors(nextErrors);
       setFeedback("Please fix the highlighted fields.");
       return;
     }
-    setStatus("submitting");
-    setFeedback("Sending your request�");
 
-    window.setTimeout(() => {
-      setStatus("success");
-      setFeedback("Thanks! We'll confirm your appointment shortly.");
-      setFormData({ name: "", email: "", message: "", company: "" });
-    }, 900);
+    setStatus("submitting");
+    setFeedback("Sending your request\u2026");
+
+    // Helper: show debug only in dev
+    const debug = (...args) => {
+      if (import.meta?.env?.DEV) console.debug("[contact:submit]", ...args);
+    };
+
+    // Normal JSON payload (preferred)
+    const jsonPayload = {
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: "New contact from Olympic Automotive",
+      from_name: "Olympic Automotive Website",
+      name: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      message: formData.message,
+      // Web3Forms expects boolean botcheck (server-side spam flag)
+      botcheck: !!formData.company.trim(),
+    };
+
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(jsonPayload),
+      });
+      const data = await res.json().catch(() => null);
+      debug("JSON response", res.status, data);
+
+      if (res.ok && data?.success) {
+        setStatus("success");
+        setFeedback("Thanks! We'll confirm your appointment shortly.");
+        setFormData({ name: "", email: "", phone: "", message: "", company: "" });
+      } else {
+        // Prefer the API's nested error message
+        const msg =
+          data?.body?.message ||
+          data?.message ||
+          `Request failed (${res.status}). Please try again.`;
+        setStatus("idle");
+        setFeedback(msg);
+      }
+    } catch (err) {
+      // Network/preflight/CORS edge: try a FormData fallback (no JSON headers)
+      debug("JSON submit failed, trying FormData fallback", err);
+      try {
+        const fd = new FormData();
+        fd.set("access_key", WEB3FORMS_ACCESS_KEY);
+        fd.set("subject", "New contact from Olympic Automotive");
+        fd.set("from_name", "Olympic Automotive Website");
+        fd.set("name", formData.name);
+        fd.set("email", formData.email);
+        fd.set("phone", formData.phone);
+        fd.set("message", formData.message);
+        // Honeypot as checkbox-ish value per docs (still hidden in UI)
+        if (formData.company.trim()) fd.set("botcheck", "on");
+
+        const res2 = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: fd,
+        });
+        const data2 = await res2.json().catch(() => null);
+        debug("FormData response", res2.status, data2);
+
+        if (res2.ok && data2?.success) {
+          setStatus("success");
+          setFeedback("Thanks! We'll confirm your appointment shortly.");
+          setFormData({ name: "", email: "", phone: "", message: "", company: "" });
+        } else {
+          const msg2 =
+            data2?.body?.message ||
+            data2?.message ||
+            `Request failed (${res2.status}). Please try again.`;
+          setStatus("idle");
+          setFeedback(msg2);
+        }
+      } catch (err2) {
+        debug("Fallback failed", err2);
+        setStatus("idle");
+        setFeedback("Network error. Please try again.");
+      }
+    }
   };
 
   const isSubmitting = status === "submitting";
@@ -86,11 +171,11 @@ export default function ContactSection() {
             <p className="section-kicker">Contact</p>
             <h2
               id="contact-title"
-              className="text-3xl font-semibold text-navy dark:text-white sm:text-4xl"
+              className="text-3xl font-semibold text-navy sm:text-4xl"
             >
               Ready when you are
             </h2>
-            <p className="text-base text-navy/80 dark:text-lavender/80">
+            <p className="text-base text-navy/80">
               Book online or reach out directly. We will confirm your
               appointment, send a digital intake form, and tailor the inspection
               to your vehicle history.
@@ -105,7 +190,7 @@ export default function ContactSection() {
               <div>
                 <label
                   htmlFor="name"
-                  className="text-sm font-semibold text-navy dark:text-white"
+                  className="text-sm font-semibold text-navy"
                 >
                   Name
                 </label>
@@ -116,7 +201,7 @@ export default function ContactSection() {
                   autoComplete="name"
                   value={formData.name}
                   onChange={handleChange}
-                  className="mt-1 block w-full rounded-xl border-lavender/40 bg-white/90 px-3 py-2 text-navy shadow-sm focus:border-peach focus:outline-none focus:ring-2 focus:ring-peach/60 dark:border-lavender/50 dark:bg-surface dark:text-white"
+                  className="mt-1 block w-full rounded-xl border-lavender/40 bg-white/90 px-3 py-2 text-navy shadow-sm focus:border-peach focus:outline-none focus:ring-2 focus:ring-peach/60"
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? "name-error" : undefined}
                   required
@@ -131,7 +216,7 @@ export default function ContactSection() {
               <div>
                 <label
                   htmlFor="email"
-                  className="text-sm font-semibold text-navy dark:text-white"
+                  className="text-sm font-semibold text-navy"
                 >
                   Email
                 </label>
@@ -142,7 +227,7 @@ export default function ContactSection() {
                   autoComplete="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className="mt-1 block w-full rounded-xl border-lavender/40 bg-white/90 px-3 py-2 text-navy shadow-sm focus:border-peach focus:outline-none focus:ring-2 focus:ring-peach/60 dark:border-lavender/50 dark:bg-surface dark:text-white"
+                  className="mt-1 block w-full rounded-xl border-lavender/40 bg-white/90 px-3 py-2 text-navy shadow-sm focus:border-peach focus:outline-none focus:ring-2 focus:ring-peach/60"
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? "email-error" : undefined}
                   required
@@ -155,9 +240,33 @@ export default function ContactSection() {
               </div>
 
               <div>
+                <label htmlFor="phone" className="text-sm font-semibold text-navy">
+                  Phone (optional)
+                </label>
+                <input
+                  id="phone"
+                  name="phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  placeholder="e.g. (425) 555-1234"
+                  value={formData.phone}
+                  onChange={handleChange}
+                  className="mt-1 block w-full rounded-xl border-lavender/40 bg-white/90 px-3 py-2 text-navy shadow-sm focus:border-peach focus:outline-none focus:ring-2 focus:ring-peach/60"
+                  aria-invalid={Boolean(errors.phone)}
+                  aria-describedby={errors.phone ? "phone-error" : undefined}
+                />
+                {errors.phone ? (
+                  <p id="phone-error" className="mt-1 text-xs text-peach">
+                    {errors.phone}
+                  </p>
+                ) : null}
+              </div>
+
+              <div>
                 <label
                   htmlFor="message"
-                  className="text-sm font-semibold text-navy dark:text-white"
+                  className="text-sm font-semibold text-navy"
                 >
                   How can we help?
                 </label>
@@ -167,7 +276,7 @@ export default function ContactSection() {
                   rows={4}
                   value={formData.message}
                   onChange={handleChange}
-                  className="mt-1 block w-full rounded-xl border-lavender/40 bg-white/90 px-3 py-2 text-navy shadow-sm focus:border-peach focus:outline-none focus:ring-2 focus:ring-peach/60 dark:border-lavender/50 dark:bg-surface dark:text-white"
+                  className="mt-1 block w-full rounded-xl border-lavender/40 bg-white/90 px-3 py-2 text-navy shadow-sm focus:border-peach focus:outline-none focus:ring-2 focus:ring-peach/60"
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={
                     errors.message ? "message-error" : undefined
@@ -180,6 +289,15 @@ export default function ContactSection() {
                   </p>
                 ) : null}
               </div>
+
+              <input
+                type="text"
+                name="botcheck"
+                className="hidden"
+                style={{ display: "none" }}
+                tabIndex={-1}
+                autoComplete="off"
+              />
 
               <input
                 type="text"
@@ -197,14 +315,13 @@ export default function ContactSection() {
                 disabled={isSubmitting}
                 data-analytics="cta-contact-submit"
               >
-                {isSubmitting ? "Sending�" : "Request an appointment"}
+                {isSubmitting ? "Sending\u2026" : "Send request"}
               </button>
-
               <div
                 id="contact-feedback"
                 role="status"
                 aria-live="polite"
-                className="text-sm text-navy/70 dark:text-lavender/70"
+                className="text-sm text-navy/70"
               >
                 {feedback}
               </div>
@@ -222,17 +339,17 @@ export default function ContactSection() {
                   <span className="text-xs font-semibold uppercase tracking-[0.3em] text-peach">
                     {method.label}
                   </span>
-                  <span className="text-lg font-semibold text-navy dark:text-white">
+                  <span className="text-lg font-semibold text-navy">
                     {method.value}
                   </span>
-                  <span className="text-sm text-navy/80 dark:text-lavender/80">
+                  <span className="text-sm text-navy/80">
                     {method.description}
                   </span>
                 </a>
               ))}
             </div>
 
-            <div className="relative overflow-hidden rounded-[2rem] border border-lavender/40 shadow-lg dark:border-lavender/60 dark:shadow-black/40">
+            <div className="relative overflow-hidden rounded-[2rem] border border-lavender/40 shadow-lg">
               <img
                 src={contactBay}
                 alt="Customer vehicle staged in the Olympic Automotive service bay"
@@ -249,7 +366,7 @@ export default function ContactSection() {
           </div>
 
           <div className="card-surface flex flex-col gap-6">
-            <div className="relative overflow-hidden rounded-3xl border border-lavender/40 bg-lavender/20 dark:border-lavender/60 dark:bg-surface">
+            <div className="relative overflow-hidden rounded-3xl border border-lavender/40 bg-lavender/20">
               <img
                 src={contactDetail}
                 alt="Technician detailing a vehicle after service"
@@ -273,27 +390,54 @@ export default function ContactSection() {
               <h4 className="text-sm font-semibold uppercase tracking-[0.3em] text-peach">
                 Service hours
               </h4>
-              <ul className="mt-3 space-y-2 text-sm text-navy/80 dark:text-lavender/80">
+              <ul className="mt-3 space-y-2 text-sm text-navy/80">
                 {hours.map((item) => (
                   <li
                     key={item.day}
                     className="flex items-center justify-between"
                   >
                     <span>{item.day}</span>
-                    <span className="font-medium text-navy dark:text-white">
+                    <span className="font-medium text-navy">
                       {item.time}
                     </span>
                   </li>
                 ))}
               </ul>
             </div>
-            <div className="rounded-2xl border border-peach/40 bg-peach/15 p-4 text-sm text-surface shadow-inner dark:border-peach/40 dark:bg-peach/20 dark:text-navy">
+            <div className="rounded-2xl border border-peach/40 bg-peach/15 p-4 text-sm text-surface shadow-inner">
               Same-day shuttle and loaner vehicles available on request. Let us
               know when scheduling so we can reserve a spot.
             </div>
           </div>
         </div>
       </div>
+
     </section>
   );
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

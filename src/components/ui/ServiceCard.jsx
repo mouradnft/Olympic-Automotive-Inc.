@@ -13,14 +13,14 @@ export default function ServiceCard({
 }) {
   return (
     <article
-      className={`card-surface flex flex-col gap-4 overflow-hidden ${className}`.trim()}
+      className={`card-surface group flex flex-col gap-4 overflow-hidden ${className}`.trim()}
     >
       <div className="relative -mx-6 -mt-6 h-40 overflow-hidden rounded-[1.7rem] bg-navy/80">
         {imageSrc ? (
           <img
             src={imageSrc}
             alt={imageAlt}
-            className="h-full w-full object-cover opacity-90"
+            className="img-zoom h-full w-full object-cover opacity-90"
             loading="lazy"
             width={imageWidth}
             height={imageHeight}
@@ -34,10 +34,10 @@ export default function ServiceCard({
         ) : null}
       </div>
 
-      <h3 className="text-xl font-semibold text-navy dark:text-white">
+      <h3 className="text-xl font-semibold text-navy">
         {title}
       </h3>
-      <p className="text-sm leading-6 text-navy/80 dark:text-lavender/80">
+      <p className="text-sm leading-6 text-navy/80">
         {description}
       </p>
 
@@ -53,3 +53,5 @@ export default function ServiceCard({
     </article>
   );
 }
+
+
